@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>云航 SkyLog · 无人机飞行日志</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <strong><i data-i="drone"></i>SkyLog</strong>
+        <nav>
+          <a href="#home"><i data-i="layout-dashboard"></i>飞行概览</a
+          ><a href="#logs"><i data-i="book-open"></i>飞行日志</a
+          ><a href="#study"><i data-i="medal"></i>考证进度</a>
+        </nav>
+        <button id="add" class="primary"><i data-i="plus"></i>记录飞行</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="hero">
+        <div class="eyebrow">FLIGHT DASHBOARD</div>
+        <h1>飞行概览</h1>
+        <div id="stats"></div>
+      </section>
+      <div class="grid">
+        <article id="trend">
+          <div class="row">
+            <h2>飞行时长 <small>/ 分钟</small></h2>
+            <select id="range" aria-label="统计范围">
+              <option value="7">近 7 天</option>
+              <option value="30">近 30 天</option>
+              <option value="180">近 6 个月</option>
+            </select>
+          </div>
+          <div id="chart"></div>
+        </article>
+        <article id="study">
+          <div class="row">
+            <h2>考证进度</h2>
+            <a href="#study" class="more"
+              >管理进度 <i data-i="arrow-right"></i
+            ></a>
+          </div>
+          <div id="progress"></div>
+          <div id="tasks"></div>
+        </article>
+        <article id="logs">
+          <div class="row">
+            <h2 id="logTitle">最近飞行</h2>
+            <a class="more" href="#logs"
+              >全部日志 <i data-i="arrow-right"></i
+            ></a>
+          </div>
+          <input
+            id="search"
+            type="search"
+            placeholder="搜索地点、机型、日期或备注"
+            aria-label="搜索日志"
+          />
+          <div id="list"></div>
+          <button id="clear">清除示例数据</button>
+        </article>
+        <article id="weather">
+          <div class="row">
+            <h2>飞行天气</h2>
+            <select id="city" aria-label="天气城市"></select
+            ><button id="refresh" aria-label="刷新天气">
+              <i data-i="refresh-cw"></i>
+            </button>
+          </div>
+          <div id="forecast"></div>
+          <small
+            ><a href="https://open-meteo.com/" target="_blank" rel="noopener"
+              >Open-Meteo ↗</a
+            >
+            · 仅供参考</small
+          >
+        </article>
+      </div>
+    </main>
+    <dialog id="modal">
+      <form id="editor">
+        <div class="row">
+          <h2 id="title"></h2>
+          <button type="button" id="close" aria-label="关闭">
+            <i data-i="x"></i>
+          </button>
+        </div>
+        <div id="fields"></div>
+        <div class="actions">
+          <button type="button" id="cancel">取消</button
+          ><button id="save" class="primary">保存记录</button>
+        </div>
+      </form>
+    </dialog>
+    <div role="status" id="toast"></div>
+  </body>
+</html>
